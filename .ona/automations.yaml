@@ -1,0 +1,18 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies for the Angular project.
+    command: |
+      npm ci
+    triggeredBy:
+      - postDevcontainerStart
+
+services:
+  devServer:
+    name: Angular Dev Server
+    description: Run the Angular development server on port 4200.
+    commands:
+      start: |
+        npm start -- --host 0.0.0.0 --port 4200
+      ready: |
+        curl -sf http://localhost:4200 > /dev/null
