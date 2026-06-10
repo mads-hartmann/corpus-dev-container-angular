@@ -1,0 +1,37 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies from package-lock.json.
+    command: |
+      npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Build the Angular application.
+    command: |
+      npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  devServer:
+    name: Angular Dev Server
+    description: Run the Angular development server on port 4200.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 4200 --dont-wait --admission creator_only --name "Angular Dev Server"
+        # allowed-hosts=true: the Ona exposed host is dynamic per environment and the
+        # Angular CLI flag is boolean-only. The port is private (creator_only), so
+        # accepting all Host headers on the internal dev server is safe.
+        npm start -- --host 0.0.0.0 --port 4200 --allowed-hosts=true
+      ready: |
+        curl -sf http://localhost:4200
