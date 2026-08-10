@@ -1,0 +1,31 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    description: Install the locked npm dependencies.
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Create the production Angular build.
+    command: npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - install-dependencies
+
+services:
+  angular-development-server:
+    name: Angular development server
+    description: Run the Angular development server on port 4200.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 4200 --admission creator_only --name "Angular development server"
+        npm start -- --host 0.0.0.0 --allowed-hosts
+      ready: curl -fsS http://localhost:4200
