@@ -1,0 +1,11 @@
+{
+  "name": "Corpus Dev Container Angular",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "forwardPorts": [4200],
+  "portsAttributes": {
+    "4200": {
+      "label": "Angular development server",
+      "onAutoForward": "openPreview"
+    }
+  }
+}

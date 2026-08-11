@@ -1,0 +1,40 @@
+tasks:
+  installDependencies:
+    name: Install dependencies
+    description: Install the locked npm dependencies for the Angular application.
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Build the Angular application for production.
+    command: npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDependencies
+
+  test:
+    name: Test
+    description: Run the Angular unit tests once.
+    command: npm test -- --watch=false
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDependencies
+
+services:
+  angular:
+    name: Angular development server
+    description: Serve the Angular application for local development.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 4200 --admission creator_only --name "Angular development server"
+        npm start -- --host 0.0.0.0 --allowed-hosts
+      ready: curl -fsS http://localhost:4200
