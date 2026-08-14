@@ -1,0 +1,11 @@
+{
+	"name": "Corpus Dev Container Angular",
+	"build": {
+		"dockerfile": "Dockerfile"
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": ["angular.ng-template"]
+		}
+	}
+}
